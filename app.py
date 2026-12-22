@@ -349,7 +349,7 @@ with tab16:
             st.warning("Type topic from photo first.")
         else:
             st.write(ask_adaption(f"AR Tutor: Student pointed camera at FE notes about {ar_topic}. Explain topic, 1 definition, 1 formula, 1 exam tip. Simple {lang}."))
- with tab17:
+with tab17:
     st.header("📊 My FE Progress Dashboard")
     st.caption("Powered by Adaption • Live Tracking • Sem 2")
 
@@ -376,7 +376,7 @@ with tab16:
 
     # --- Streak + Goal ---
     g1, g2 = st.columns(2)
- with g1:
+with g1:
         st.subheader("🔥 Daily Streak")
         st.markdown(f"### {st.session_state['streak']} Days 🔥")
         st.progress(min(st.session_state["streak"] / 7, 1.0))
@@ -384,7 +384,7 @@ with tab16:
         if st.button("✅ I Studied Today +1 Streak"):
             st.session_state["streak"] += 1
             st.rerun()
- with g2:
+with g2:
         st.subheader("🎯 Weekly Goal")
         goal = st.slider("Set your weekly goal", 5, 50, st.session_state["goal"])
         st.session_state["goal"] = goal
@@ -435,14 +435,14 @@ with tab16:
 
     # --- Reset ---
     col_a, col_b = st.columns(2)
- with col_a:
+with col_a:
         if st.button("🔄 Reset Dashboard"):
             st.session_state["doubt_count"] = 0
             st.session_state["voice_count"] = 0
             st.session_state["pdf_count"] = 0
             st.session_state["streak"] = 1
             st.rerun()
- with col_b:
+with col_b:
         if st.button("📄 Download Progress Report"):
             st.success("Use PDF Tab to download full notes + this progress!")
 st.markdown("---")
