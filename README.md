@@ -57,7 +57,7 @@ Global Adaption AI + Indian Mumbai University Syllabus = Solution for Indian FE 
 
 ```bash
 git clone https://github.com/DsSaniya/Fe_Helper.git
-cd fe helper 
+cd Fe_Helper 
 pip install -r requirements.txt
 ```
 ## 📹 Demo Video
