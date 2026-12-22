@@ -29,6 +29,33 @@ def load_data():
     return {"notes": 0, "tasks_done": [], "pyq": 0}
 def save_data():
     json.dump({"notes": st.session_state.notes_count, "tasks_done": list(st.session_state.done_tasks), "pyq": st.session_state.pyq_count}, open(DATA_FILE, "w"))
+    def make_pdf(title, content):
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas
+        from io import BytesIO
+        buf = BytesIO()
+        c = canvas.Canvas(buf, pagesize=A4)
+        c.setFont("Helvetica-Bold", 16)
+        c.drawString(50, 800, title)
+        c.setFont("Helvetica", 11)
+        y = 770
+        # Split long text into lines, so it fits in PDF
+        for line in content.split("\n"):
+            for chunk in [line[i:i+90] for i in range(0, len(line), 90)] or [""]:
+                if y < 50:
+                    c.showPage()
+                    c.setFont("Helvetica", 11)
+                    y = 800
+                c.drawString(50, y, chunk)
+                y -= 15
+        c.setFont("Helvetica-Oblique", 9)
+        c.drawString(50, 30, "FE Helper Sem 2 | Mumbai University NEP 2020 | Powered by Adaption")
+        c.save()
+        buf.seek(0)
+        return buf.getvalue()
+    except Exception as e:
+        return None
 if "reminders" not in st.session_state:
     st.session_state.reminders = {}
 if "saved" not in st.session_state:
@@ -130,6 +157,15 @@ with tab5:
         st.session_state.pyq_count += 5
         save_data()
         st.success("PYQ solved!")
+            if st.button("Generate 5 MCQs"):
+        pyq_text = ask_adaption(f"Generate 5 MCQs like MU NEP 2020 {pyq_sub} {pyq_year} PYQ pattern with answers, simple {lang}.")
+        st.write(pyq_text)
+        st.session_state.pyq_count += 5
+        save_data()
+        st.success("PYQ solved!")
+        pdf_data = make_pdf(f"PYQ - {pyq_sub} - {pyq_year}", pyq_text)
+        if pdf_data:
+            st.download_button("Download PYQ as PDF", data=pdf_data, file_name=f"PYQ-{pyq_sub}-{pyq_year}.pdf", mime="application/pdf")
 with tab6:
     st.subheader("Scribe - Handwritten Notes AI + OCR")
     scribe_sub = st.selectbox("Scribe Subject", SEM2, key="scribe_sub")
@@ -191,6 +227,12 @@ with tab10:
     weak_sub = st.selectbox("Weak Subject", SEM2, key="weak")
     if st.button("Make My Timetable"):
         st.write(ask_adaption(f"Make 1 day timetable. Free hours: {free_hours}. Weak: {weak_sub}. Include Notes, PYQ, Break. Simple {lang}."))
+            if st.button("Make My Timetable"):
+        tt_text = ask_adaption(f"Make 1 day timetable. Free hours: {free_hours}. Weak: {weak_sub}. Include Notes, PYQ, Break. Simple {lang}.")
+        st.write(tt_text)
+        pdf_data = make_pdf(f"Timetable - {weak_sub}", tt_text)
+        if pdf_data:
+            st.download_button("Download Timetable as PDF", data=pdf_data, file_name="Timetable.pdf", mime="application/pdf")
 with tab11:
     st.subheader("Quiz Game - Play With Friends")
     st.write(f"Your Score: {st.session_state.game_score} points")
