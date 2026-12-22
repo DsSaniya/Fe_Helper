@@ -137,7 +137,10 @@ with tab2:
     doubt = st.chat_input("Ask Sem 2 doubt...")
     if doubt:
         st.session_state.chat.append({"role": "user", "text": doubt})
-        ans = ask_adaption(f"Sem 2 doubt: {doubt}. Give definition, 1 example, 1 exam tip.")
+        if sci_mode:
+    ans = ask_adaption(f"Sem 2 doubt: {doubt}. Answer like AutoScientist: 1. Hypothesis, 2. Evidence, 3. Example, 4. Conclusion. Simple Hinglish + English.")
+else:
+    ans = ask_adaption(f"Sem 2 doubt: {doubt}. Give definition, 1 example")
         st.session_state.chat.append({"role": "assistant", "text": ans})
         with st.chat_message("assistant"):
             st.markdown(ans)
