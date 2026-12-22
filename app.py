@@ -110,7 +110,7 @@ with c4:
     prog_top = min(100, st.session_state.notes_count * 5 + len(st.session_state.done_tasks) * 10 + st.session_state.pyq_count * 2)
     st.markdown(f"<div class='card-purple'><div class='big'>{prog_top}%</div><div class='small'>Your Progress</div></div>", unsafe_allow_html=True)
 st.progress(prog_top)
-tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10, tab11, tab12, tab13, tab14, tab15, tab16 = st.tabs(["Notes", "Doubt", "Tasks", "Progress", "PYQ", "Scribe", "RAG Notes", "Voice", "Health", "Timetable", "Quiz Game", "Scam Check", "Benefits", "MU PYQ Bank", "Calendar", "AR Mode"])
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10, tab11, tab12, tab13, tab14, tab15, tab16, tab17 = st.tabs(["Notes", "Doubt", "Tasks", "Progress", "PYQ", "Scribe", "RAG Notes", "Voice", "Health", "Timetable", "Quiz Game", "Scam Check", "Benefits", "MU PYQ Bank", "Calendar", "AR Mode", "📊 Dashboard"])
 with tab1:
     st.subheader("Sem 2 Notes")
     subject = st.selectbox("Subject", SEM2, key="s1")
@@ -349,5 +349,101 @@ with tab16:
             st.warning("Type topic from photo first.")
         else:
             st.write(ask_adaption(f"AR Tutor: Student pointed camera at FE notes about {ar_topic}. Explain topic, 1 definition, 1 formula, 1 exam tip. Simple {lang}."))
+ with tab17:
+    st.header("📊 My FE Progress Dashboard")
+    st.caption("Powered by Adaption • Live Tracking • Sem 2")
+
+    # --- Get counts ---
+    d = st.session_state.get("doubt_count", 0)
+    v = st.session_state.get("voice_count", 0)
+    p = st.session_state.get("pdf_count", 0)
+    total = d + v + p
+
+    # --- Streak Logic ---
+    if "streak" not in st.session_state:
+        st.session_state["streak"] = 1
+    if "goal" not in st.session_state:
+        st.session_state["goal"] = 10
+
+    # --- Top 4 Metrics ---
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("❓ Doubts Asked", d, f"+{d} today")
+    c2.metric("🎙️ Voice Used", v, f"+{v} today")
+    c3.metric("📄 PDFs Made", p, f"+{p} today")
+    c4.metric("🔥 Total Activity", total, "Keep going!")
+
+    st.divider()
+
+    # --- Streak + Goal ---
+    g1, g2 = st.columns(2)
+ with g1:
+        st.subheader("🔥 Daily Streak")
+        st.markdown(f"### {st.session_state['streak']} Days 🔥")
+        st.progress(min(st.session_state["streak"] / 7, 1.0))
+        st.caption("7-day streak = Sem 2 Topper!")
+        if st.button("✅ I Studied Today +1 Streak"):
+            st.session_state["streak"] += 1
+            st.rerun()
+ with g2:
+        st.subheader("🎯 Weekly Goal")
+        goal = st.slider("Set your weekly goal", 5, 50, st.session_state["goal"])
+        st.session_state["goal"] = goal
+        st.write(f"Progress: {total} / {goal}")
+        st.progress(min(total / goal, 1.0) if goal > 0 else 0)
+        if total >= goal:
+            st.balloons()
+            st.success("🎉 Goal Completed! You are a Topper!")
+        else:
+            st.caption(f"{goal - total} more activities to reach goal!")
+
+    st.divider()
+
+    # --- Chart ---
+    st.subheader("📈 Activity Breakdown")
+    if total == 0:
+        st.info("Ask a doubt, use Voice or make a PDF - Dashboard will update live!")
+        st.bar_chart({"Doubts": [0], "Voice": [0], "PDFs": [0]})
+    else:
+        st.bar_chart({"Doubts": [d], "Voice": [v], "PDFs": [p]})
+        st.caption("Blue = Doubts, Red = Voice, Green = PDFs")
+
+    st.divider()
+
+    # --- Subjects ---
+    st.subheader("📚 Sem 2 Subjects Progress")
+    s1 = st.slider("Engineering Maths %", 0, 100, 80)
+    st.progress(s1 / 100)
+    s2 = st.slider("Engineering Physics %", 0, 100, 60)
+    st.progress(s2 / 100)
+    s3 = st.slider("Engineering Chemistry %", 0, 100, 40)
+    st.progress(s3 / 100)
+    s4 = st.slider("BEE / Mechanics %", 0, 100, 50)
+    st.progress(s4 / 100)
+    avg = (s1 + s2 + s3 + s4) // 4
+    st.success(f"📊 Overall Sem 2 Completion: {avg}%")
+
+    st.divider()
+
+    # --- Recent Activity + Tips ---
+    st.subheader("📝 Recent Activity")
+    st.write(f"• Last Doubt Count: {d}")
+    st.write(f"• Last Voice Count: {v}")
+    st.write(f"• Last PDF Count: {p}")
+    st.info("💡 Tip: Ask 1 doubt in AutoScientist Mode daily to keep streak alive!")
+
+    st.divider()
+
+    # --- Reset ---
+    col_a, col_b = st.columns(2)
+ with col_a:
+        if st.button("🔄 Reset Dashboard"):
+            st.session_state["doubt_count"] = 0
+            st.session_state["voice_count"] = 0
+            st.session_state["pdf_count"] = 0
+            st.session_state["streak"] = 1
+            st.rerun()
+ with col_b:
+        if st.button("📄 Download Progress Report"):
+            st.success("Use PDF Tab to download full notes + this progress!")
 st.markdown("---")
 st.write("Built by DsSaniya | Powered by Adaption - qwen3.5-397b | MU NEP 2020 Sem 1 + Sem 2 | FE Helper")
