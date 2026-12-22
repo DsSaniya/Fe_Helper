@@ -23,7 +23,7 @@ def load_data():
         except: return {"notes":0,"tasks_done":[],"pyq":0}
     return {"notes":0,"tasks_done":[],"pyq":0}
 def save_data(): json.dump({"notes":st.session_state.notes_count,"tasks_done":list(st.session_state.done_tasks),"pyq":st.session_state.pyq_count}, open(DATA_FILE,"w"))
-    if "reminders" not in st.session_state:
+ if "reminders" not in st.session_state:
     st.session_state.reminders = {}  # date_str -> list of tasks
 if "saved" not in st.session_state:
     d=load_data(); st.session_state.notes_count=d["notes"]; st.session_state.done_tasks=set(d["tasks_done"]); st.session_state.pyq_count=d["pyq"]; st.session_state.chat=[]; st.session_state.saved=True; st.session_state.my_notes_text=""; st.session_state.game_score=0
