@@ -1,2 +1,6 @@
 streamlit
 openai
+reportlab
+Pillow
+pytesseract
+gtts
