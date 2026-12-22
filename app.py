@@ -85,7 +85,7 @@ with tab2:
         st.session_state.chat.append({"role": "assistant", "text": answer})
         with st.chat_message("assistant"):
             st.markdown(answer)
-            TAB 3 - TASKS
+           # TAB 3 - TASKS
 with tab3:
     st.subheader("✅ Sem 2 Tasks + Reminder")
     st.write("Your Sem 2 Tasks:")
