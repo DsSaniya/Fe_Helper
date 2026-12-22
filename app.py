@@ -1,6 +1,7 @@
 import streamlit as st
 from openai import OpenAI
-import json, os
+import json
+import os
 st.set_page_config(page_title="Fe Helper Sem 2", layout="wide")
 st.markdown("""<style>.card-blue{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px;border-radius:16px;margin-bottom:8px;}.card-green{background:linear-gradient(135deg,#11998e,#38ef7d);color:white;padding:18px;border-radius:16px;margin-bottom:8px;}.card-orange{background:linear-gradient(135deg,#f093fb,#f5576c);color:white;padding:18px;border-radius:16px;margin-bottom:8px;}.card-purple{background:linear-gradient(135deg,#4facfe,#00f2fe);color:white;padding:18px;border-radius:16px;margin-bottom:8px;}.big{font-size:30px;font-weight:800;color:white;}.small{color:white;font-size:13px;opacity:0.9;}</style>""", unsafe_allow_html=True)
 api_key = st.secrets.get("ADAPTION_API_KEY")
@@ -29,7 +30,7 @@ def load_data():
     return {"notes": 0, "tasks_done": [], "pyq": 0}
 def save_data():
     json.dump({"notes": st.session_state.notes_count, "tasks_done": list(st.session_state.done_tasks), "pyq": st.session_state.pyq_count}, open(DATA_FILE, "w"))
-    def make_pdf(title, content):
+def make_pdf(title, content):
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.pdfgen import canvas
@@ -40,15 +41,17 @@ def save_data():
         c.drawString(50, 800, title)
         c.setFont("Helvetica", 11)
         y = 770
-        # Split long text into lines, so it fits in PDF
         for line in content.split("\n"):
-            for chunk in [line[i:i+90] for i in range(0, len(line), 90)] or [""]:
+            chunks = [line[i:i+90] for i in range(0, len(line), 90)]
+            if len(chunks) == 0:
+                chunks = [""]
+            for chunk in chunks:
                 if y < 50:
                     c.showPage()
                     c.setFont("Helvetica", 11)
                     y = 800
                 c.drawString(50, y, chunk)
-                y -= 15
+                y = y - 15
         c.setFont("Helvetica-Oblique", 9)
         c.drawString(50, 30, "FE Helper Sem 2 | Mumbai University NEP 2020 | Powered by Adaption")
         c.save()
@@ -94,7 +97,7 @@ if "game_score" not in st.session_state:
 "Sem 2 - Data Structure": {"2026": ["Q1. Stack Push/Pop", "Q2. BST insertion", "Q3. Bubble vs Quick Sort"], "2025": ["Q1. Linked List insertion", "Q2. Queue types", "Q3. Binary Search"], "2024": ["Q1. Stack Push/Pop", "Q2. Linked List vs Array", "Q3. Bubble Sort"], "2023": ["Q1. Queue types", "Q2. Binary Tree traversal", "Q3. Linear Search"]},
 "Sem 2 - Indian Knowledge System": {"2026": ["Q1. Vedic Maths Sutras", "Q2. Aryabhatta + Bhaskara", "Q3. Ayurveda + Yoga"], "2025": ["Q1. Ancient astronomy", "Q2. Sushruta Samhita", "Q3. Indian number system"], "2024": ["Q1. Vedic Maths Sutra", "Q2. Aryabhatta", "Q3. Yoga + Ayurveda"], "2023": ["Q1. Ancient astronomy", "Q2. Sushruta Samhita", "Q3. Indian number system"]}
 }
-st.title("Fe Helper - Sem 2")
+    st.title("Fe Helper - Sem 2")
 st.caption("RCOE FE AI-DS | Mumbai University NEP 2020 | Powered by Adaption | Privacy First - No Login")
 c1, c2, c3, c4 = st.columns(4)
 with c1:
@@ -115,10 +118,16 @@ with tab1:
     topic = st.text_input("Or type topic", value=topic_c)
     if st.button("Generate Notes"):
         with st.spinner("Generating..."):
-            st.write(ask_adaption(f"Sem 2 Subject: {subject}, Topic: {topic}. Give Definition, Formula, 1 Example, 1 Exam Tip."))
+            notes_text = ask_adaption(f"Sem 2 Subject: {subject}, Topic: {topic}. Give Definition, Formula, 1 Example, 1 Exam Tip.")
+            st.write(notes_text)
             st.session_state.notes_count += 1
             save_data()
             st.success("Notes saved!")
+            pdf_data = make_pdf(f"FE Helper Notes - {subject} - {topic}", notes_text)
+            if pdf_data:
+                st.download_button("Download Notes as PDF", data=pdf_data, file_name=f"Notes-{topic}.pdf", mime="application/pdf")
+            else:
+                st.info("PDF library not installed. Add reportlab to requirements.txt")
 with tab2:
     st.subheader("Doubt Solver")
     for m in st.session_state.chat:
@@ -153,11 +162,6 @@ with tab5:
     pyq_sub = st.selectbox("PYQ Subject", SEM2, key="s2")
     pyq_year = st.selectbox("Select PYQ Year", ["2026", "2025", "2024", "2023"], key="pyq_year")
     if st.button("Generate 5 MCQs"):
-        st.write(ask_adaption(f"Generate 5 MCQs like MU NEP 2020 {pyq_sub} {pyq_year} PYQ pattern with answers, simple {lang}."))
-        st.session_state.pyq_count += 5
-        save_data()
-        st.success("PYQ solved!")
-            if st.button("Generate 5 MCQs"):
         pyq_text = ask_adaption(f"Generate 5 MCQs like MU NEP 2020 {pyq_sub} {pyq_year} PYQ pattern with answers, simple {lang}.")
         st.write(pyq_text)
         st.session_state.pyq_count += 5
@@ -192,7 +196,11 @@ with tab6:
         if not final_text:
             st.warning("Type 1 line first.")
         else:
-            st.write(ask_adaption(f"Scribe Tutor {scribe_sub}. Student wrote: {final_text}. Asks: {scribe_q}. Give hint, next step, common mistake. Do NOT give full solution."))
+            scribe_ans = ask_adaption(f"Scribe Tutor {scribe_sub}. Student wrote: {final_text}. Asks: {scribe_q}. Give hint, next step, common mistake. Do NOT give full solution.")
+            st.write(scribe_ans)
+            pdf_data = make_pdf(f"Scribe Hint - {scribe_sub}", scribe_ans)
+            if pdf_data:
+                st.download_button("Download Hint as PDF", data=pdf_data, file_name="Scribe-Hint.pdf", mime="application/pdf")
 with tab7:
     st.subheader("RAG - Chat With YOUR Notes")
     st.write("Paste notes, AI answers ONLY from your notes.")
@@ -215,7 +223,7 @@ with tab8:
     voice_q = st.text_input("What did you say? Type here", value="Euler theorem")
     if st.button("Ask Voice Tutor - Explain"):
         st.write(ask_adaption(f"Voice Tutor: Student asks by voice: {voice_q}. Answer in simple spoken style, short sentences. In {lang}."))
-with tab9:
+        with tab9:
     st.subheader("Health Coach")
     exams = st.number_input("How many exams in next 7 days?", 0, 10, 3)
     sleep = st.slider("Hours you slept last night", 3, 10, 6)
@@ -226,8 +234,6 @@ with tab10:
     free_hours = st.slider("Free hours per day", 1, 8, 3)
     weak_sub = st.selectbox("Weak Subject", SEM2, key="weak")
     if st.button("Make My Timetable"):
-        st.write(ask_adaption(f"Make 1 day timetable. Free hours: {free_hours}. Weak: {weak_sub}. Include Notes, PYQ, Break. Simple {lang}."))
-            if st.button("Make My Timetable"):
         tt_text = ask_adaption(f"Make 1 day timetable. Free hours: {free_hours}. Weak: {weak_sub}. Include Notes, PYQ, Break. Simple {lang}.")
         st.write(tt_text)
         pdf_data = make_pdf(f"Timetable - {weak_sub}", tt_text)
@@ -276,7 +282,8 @@ with tab14:
         st.write(ask_adaption(f"Generate 5 more like MU NEP 2020 {mu_sub} {mu_year} PYQ pattern. Simple {lang}."))
 with tab15:
     st.subheader("Calendar - Click Any Day, Add Reminder")
-    import datetime, calendar as cal
+    import datetime
+    import calendar as cal
     today = datetime.date.today()
     sel_year = st.selectbox("Year", [2025, 2026, 2027], index=1)
     sel_month = st.selectbox("Month", list(range(1, 13)), index=today.month - 1, format_func=lambda x: cal.month_name[x])
