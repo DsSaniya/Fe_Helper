@@ -395,7 +395,6 @@ with g2:
             st.success("🎉 Goal Completed! You are a Topper!")
         else:
             st.caption(f"{goal - total} more activities to reach goal!")
-
     st.divider()
 
     # --- Chart ---
