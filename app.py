@@ -77,8 +77,8 @@ with tab3:
     st.subheader("Sem 2 Tasks"); tasks_list=["Applied Maths 2 - Differential Equations Assignment","Python - Stack using List program","Data Structure - Linked List 5 PYQs","Graphics - Orthographic Projection 2 Drawings","Physics of Measurement - Sensors Types"]
     for t in tasks_list:
         checked=st.checkbox(t,value=(t in st.session_state.done_tasks),key=f"task_{t}")
-        if checked: st.session_state.done_tasks.add(t)
-        else: st.session_state.done_tasks.discard(t)
+    if checked: st.session_state.done_tasks.add(t)
+    else: st.session_state.done_tasks.discard(t)
     save_data(); st.success(f"Tasks Done: {len(st.session_state.done_tasks)}/{len(tasks_list)}")
 with tab4:
     st.subheader("My Progress"); total=min(100, st.session_state.notes_count*5+len(st.session_state.done_tasks)*10+st.session_state.pyq_count*2); st.progress(total); st.success(f"Total Progress: {total}%"); st.write(f"Notes: {st.session_state.notes_count} | Tasks: {len(st.session_state.done_tasks)} | PYQ: {st.session_state.pyq_count}")
@@ -90,7 +90,7 @@ with tab6:
     st.subheader("Scribe - Handwritten Notes AI"); scribe_sub=st.selectbox("Scribe Subject",SEM2,key="scribe_sub"); uploaded=st.file_uploader("Upload photo of handwritten notes",type=["jpg","png","jpeg"],key="scribe_img")
     if uploaded:
         st.image(uploaded,caption="Your Handwritten Notes",width=300); scribe_q=st.text_input("Ask: Is this step correct?",value="Check my steps, give hint, don't give full answer")
-        if st.button("Check My Notes"): st.write(ask_adaption(f"Scribe AI Tutor for RCOE FE Sem 2 Subject {scribe_sub}. Student asks: {scribe_q}. Give hint, next step, common mistake. Do NOT give full solution."))
+    if st.button("Check My Notes"): st.write(ask_adaption(f"Scribe AI Tutor for RCOE FE Sem 2 Subject {scribe_sub}. Student asks: {scribe_q}. Give hint, next step, common mistake. Do NOT give full solution."))
             
 with tab7:
     st.subheader("RAG - Chat With YOUR Notes"); st.write("RAG Logic like ChromaDB / FAISS - Lightweight keyword search. Paste notes, AI answers ONLY from your notes.")
@@ -98,8 +98,8 @@ with tab7:
     if st.button("Save My Notes"): st.session_state.my_notes_text=my_notes; st.success("Your notes saved for RAG!")
     rag_q=st.text_input("Ask question from YOUR notes")
     if st.button("Ask From My Notes"):
-        if not st.session_state.my_notes_text: st.warning("First paste notes above.")
-        else: st.write(ask_adaption(f"Answer ONLY from these student notes: {st.session_state.my_notes_text}. Question: {rag_q}. If answer not in notes, say 'Not in your notes'."))
+    if not st.session_state.my_notes_text: st.warning("First paste notes above.")
+    else: st.write(ask_adaption(f"Answer ONLY from these student notes: {st.session_state.my_notes_text}. Question: {rag_q}. If answer not in notes, say 'Not in your notes'."))
 with tab8:
     st.subheader("Voice Tutor"); st.write("Speak via phone mic, AI answers in spoken style.")
     voice_q=st.text_input("Say your doubt (type here, or use mic on phone keyboard)")
@@ -115,7 +115,7 @@ with tab11:
     st.subheader("Quiz Game - Play With Friends"); st.write(f"Your Score: {st.session_state.game_score} points"); q_sub=st.selectbox("Game Subject",SEM2,key="game_sub")
     if st.button("New Question"):
         st.write(ask_adaption(f"Give 1 MCQ for FE Sem 2 {q_sub} with 4 options, but DO NOT give answer yet. Ask student to guess."))
-        if st.button("I Got It Right +10"): st.session_state.game_score+=10; st.balloons(); st.success(f"+10! Total: {st.session_state.game_score}")
+    if st.button("I Got It Right +10"): st.session_state.game_score+=10; st.balloons(); st.success(f"+10! Total: {st.session_state.game_score}")
     if st.button("Reset Score"): st.session_state.game_score=0
 with tab12:
     st.subheader("Scam Detector"); scam_msg=st.text_area("Paste internship / job / scholarship message")
@@ -133,20 +133,19 @@ with tab14:
     if st.button("Show MU PYQ"):
         qs=MU_PYQ.get(mu_sub,{}).get(mu_year,["PYQ not added yet."])
         st.write(f"**{mu_sub} - {mu_year} - MU NEP 2020**")
-        for q in qs: st.write(f"- {q}")
-        if st.button("Get Hint Solution for These PYQs"): st.write(ask_adaption(f"Give hint solution for MU NEP 2020 PYQs: {qs} for {mu_sub}. Give hint, next step, common mistake. Do NOT give full answer. Simple {lang}."))
+    for q in qs: st.write(f"- {q}")
+    if st.button("Get Hint Solution for These PYQs"): st.write(ask_adaption(f"Give hint solution for MU NEP 2020 PYQs: {qs} for {mu_sub}. Give hint, next step, common mistake. Do NOT give full answer. Simple {lang}."))
     if st.button("Generate More PYQ Like MU Pattern"): st.write(ask_adaption(f"Generate 5 more questions like MU NEP 2020 {mu_sub} {mu_year} PYQ pattern. Give questions + hint answers. Simple {lang}."))
 with tab15:
     st.subheader("Reminder + Task Calendar + Multi-API Agent"); st.write("Privacy First: No login. Data stays in your app only. Offline: Reminders work for viewing without internet.")
     rem_task=st.text_input("Task for Calendar"); rem_date=st.date_input("Reminder Date"); rem_time=st.time_input("Reminder Time")
     if st.button("Set Reminder"): st.success(f"Reminder Set: {rem_task} on {rem_date} at {rem_time}"); st.balloons()
     if st.button("Ask Agent - What to Study Today?"): st.write(ask_adaption(f"Multi-API Agent: Student has tasks, notes, PYQ, timetable. Make today's study plan combining all 4: 1 Notes + 1 PYQ + 1 Task. Simple {lang}."))
-
-    with tab16:
+ with tab16:
     st.subheader("AR Mode - Point Camera at Notes"); st.write("AR Style: Point camera at FE notes / book, AI explains what it sees. No headset needed.")
     ar_img=st.camera_input("Take photo of your notes / book page")
     if ar_img:
         st.image(ar_img,caption="AR View - What camera sees",width=300)
-        if st.button("Explain What Camera Sees - AR"): st.write(ask_adaption(f"AR Tutor: Student pointed camera at FE Sem 2 notes. Explain topic, give 1 definition, 1 formula, 1 exam tip. Simple {lang}."))
+    if st.button("Explain What Camera Sees - AR"): st.write(ask_adaption(f"AR Tutor: Student pointed camera at FE Sem 2 notes. Explain topic, give 1 definition, 1 formula, 1 exam tip. Simple {lang}."))
 st.markdown("---")
 st.write("Built by DsSaniya | Powered by Adaption - qwen3.5-397b | MU NEP 2020 Sem 1 + Sem 2 | FE Helper")
