@@ -130,6 +130,7 @@ with tab1:
                 st.info("PDF library not installed. Add reportlab to requirements.txt")
 with tab2:
     st.subheader("Doubt Solver")
+        sci_mode = st.checkbox("🔬 Use AutoScientist Mode - Scientific Step-by-Step")
     for m in st.session_state.chat:
         with st.chat_message(m["role"]):
             st.markdown(m["text"])
