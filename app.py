@@ -23,7 +23,7 @@ def load_data():
         except: return {"notes":0,"tasks_done":[],"pyq":0}
     return {"notes":0,"tasks_done":[],"pyq":0}
 def save_data(): json.dump({"notes":st.session_state.notes_count,"tasks_done":list(st.session_state.done_tasks),"pyq":st.session_state.pyq_count}, open(DATA_FILE,"w"))
- if "reminders" not in st.session_state:
+if "reminders" not in st.session_state:
     st.session_state.reminders = {}  # date_str -> list of tasks
 if "saved" not in st.session_state:
     d=load_data(); st.session_state.notes_count=d["notes"]; st.session_state.done_tasks=set(d["tasks_done"]); st.session_state.pyq_count=d["pyq"]; st.session_state.chat=[]; st.session_state.saved=True; st.session_state.my_notes_text=""; st.session_state.game_score=0
@@ -92,7 +92,7 @@ with tab6:
         st.image(uploaded,caption="Your Handwritten Notes",width=300); scribe_q=st.text_input("Ask: Is this step correct?",value="Check my steps, give hint, don't give full answer")
         if st.button("Check My Notes"): st.write(ask_adaption(f"Scribe AI Tutor for RCOE FE Sem 2 Subject {scribe_sub}. Student asks: {scribe_q}. Give hint, next step, common mistake. Do NOT give full solution."))
             
-    with tab7:
+with tab7:
     st.subheader("RAG - Chat With YOUR Notes"); st.write("RAG Logic like ChromaDB / FAISS - Lightweight keyword search. Paste notes, AI answers ONLY from your notes.")
     my_notes=st.text_area("Paste your notes here",height=150,value=st.session_state.my_notes_text)
     if st.button("Save My Notes"): st.session_state.my_notes_text=my_notes; st.success("Your notes saved for RAG!")
