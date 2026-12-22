@@ -97,8 +97,8 @@ if "game_score" not in st.session_state:
 "Sem 2 - Data Structure": {"2026": ["Q1. Stack Push/Pop", "Q2. BST insertion", "Q3. Bubble vs Quick Sort"], "2025": ["Q1. Linked List insertion", "Q2. Queue types", "Q3. Binary Search"], "2024": ["Q1. Stack Push/Pop", "Q2. Linked List vs Array", "Q3. Bubble Sort"], "2023": ["Q1. Queue types", "Q2. Binary Tree traversal", "Q3. Linear Search"]},
 "Sem 2 - Indian Knowledge System": {"2026": ["Q1. Vedic Maths Sutras", "Q2. Aryabhatta + Bhaskara", "Q3. Ayurveda + Yoga"], "2025": ["Q1. Ancient astronomy", "Q2. Sushruta Samhita", "Q3. Indian number system"], "2024": ["Q1. Vedic Maths Sutra", "Q2. Aryabhatta", "Q3. Yoga + Ayurveda"], "2023": ["Q1. Ancient astronomy", "Q2. Sushruta Samhita", "Q3. Indian number system"]}
 }
-    st.title("Fe Helper - Sem 2")
-st.caption("RCOE FE AI-DS | Mumbai University NEP 2020 | Powered by Adaption | Privacy First - No Login")
+    st.title("Fe Helper - Sem 2")st.caption("RCOE FE AI-DS | Mumb
+st.caption("RCOE FE AI-DS | Mumbai University NEP 2020 | Powered by Adaption | Model: adaption-auto | AutoScientist Mode | Adaptive Data")
 c1, c2, c3, c4 = st.columns(4)
 with c1:
     st.markdown(f"<div class='card-blue'><div class='big'>Notes {st.session_state.notes_count}</div><div class='small'>Notes Generated</div></div>", unsafe_allow_html=True)
