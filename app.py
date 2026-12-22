@@ -215,15 +215,25 @@ with tab7:
         else:
             st.write(ask_adaption(f"Answer ONLY from these notes: {st.session_state.my_notes_text}. Question: {rag_q}. If not in notes, say 'Not in your notes'."))
 with tab8:
-    st.subheader("Voice Tutor")
+    with tab8:
+    st.subheader("Voice Tutor - Hear Explanation")
     audio = st.audio_input("Tap to record your doubt")
     if audio:
         st.audio(audio)
-        st.success("Voice recorded! Type what you said below.")
     voice_q = st.text_input("What did you say? Type here", value="Euler theorem")
-    if st.button("Ask Voice Tutor - Explain"):
-        st.write(ask_adaption(f"Voice Tutor: Student asks by voice: {voice_q}. Answer in simple spoken style, short sentences. In {lang}."))
-
+    if st.button("Ask Voice Tutor - Explain + Speak"):
+        voice_ans = ask_adaption(f"Voice Tutor: Student asks: {voice_q}. Answer in simple spoken style, short sentences, max 5 lines. In {lang}.")
+        st.write(voice_ans)
+        clean = voice_ans.replace("*", "").replace("#", "").replace(":", ".")
+        from gtts import gTTS
+        from io import BytesIO
+        tts_lang = "hi" if lang in ["Hinglish", "Hindi"] else "en"
+        tts = gTTS(text=clean[:500], lang=tts_lang, slow=False)
+        buf = BytesIO()
+        tts.write_to_fp(buf)
+        buf.seek(0)
+        st.audio(buf, format="audio/mp3")
+        st.success("Tap Play above to HEAR explanation!")
 with tab9:
     st.subheader("Health Coach")
     exams = st.number_input("How many exams in next 7 days?", 0, 10, 3)
