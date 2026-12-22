@@ -223,6 +223,7 @@ with tab8:
     voice_q = st.text_input("What did you say? Type here", value="Euler theorem")
     if st.button("Ask Voice Tutor - Explain"):
         st.write(ask_adaption(f"Voice Tutor: Student asks by voice: {voice_q}. Answer in simple spoken style, short sentences. In {lang}."))
+
 with tab9:
     st.subheader("Health Coach")
     exams = st.number_input("How many exams in next 7 days?", 0, 10, 3)
