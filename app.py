@@ -348,6 +348,7 @@ with tab16:
         if not ar_topic:
             st.warning("Type topic from photo first.")
         else:
+                    st.write("")
 with tab17:
     st.header("📊 My FE Progress Dashboard")
     st.caption("Powered by Adaption • Live Tracking • Sem 2")
