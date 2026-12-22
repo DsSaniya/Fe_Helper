@@ -1,16 +1,61 @@
-# Fe Helper - Built with Adaption AI
+# 📚 FE Helper - Sem 2 | Powered by Adaption
 
-## How I used Adaption
-I activated $500 credits via GDG referral link.
-I used Adaption API with model adaption-auto for AI notes generation.
-I used Adaptive Data to structure FE engineering syllabus.
-I used AutoScientist to improve explanations.
-API Key stored securely in Streamlit Secrets, not in GitHub.
+**One App for All FE AI-DS Students - Notes, Doubt, Voice Tutor, PYQ, Quiz & More**
 
-## Tech Stack
-Python, Streamlit, Adaption API
+🔗 **Live App:** https://feapper-fg3ly2gudv96brbzgqn2mx.streamlit.app/
+🏫 **College:** Rizvi College of Engineering (RCOE) | FE AI-DS | Mumbai University NEP 2020
+👩‍💻 **Made by:** Saniya
+🏆 **Hackathon:** Build With Adaption - GDG On Campus 2026
 
-## Live Demo
-Link will be added after Streamlit deployment
+---
 
-Built for Build with Adaption Hack Sprint - GDG IIMT x Google Ambassador India
+## 🚀 Why I Built This?
+
+FE students have 6 subjects, scattered notes, doubts at night when no teacher is available, exam stress, and no one to check handwritten notes.
+
+**FE Helper solves all in ONE app - No Login, Privacy First.**
+
+## ✨ Features - 16 Tools in 1 App
+
+- 📝 **Notes:** Subject-wise clean notes for EM-2, Physics, Chemistry, ED, BEE, PPS
+- 🤖 **Doubt Solver:** Ask any doubt in Hinglish / English
+- 🔬 **AutoScientist Mode:** Adaption answers in Hypothesis -> Evidence -> Conclusion format
+- 🔊 **Voice Tutor:** Adaption answer SPEAKS aloud - Learn by listening
+- 📸 **Photo to Notes:** Upload photo of handwritten notes -> AI reads & checks it
+- 📄 **PYQ Bank:** Previous Year Questions with answers
+- 🎯 **Quiz:** Practice MCQs with instant score
+- 🧠 **Adaptive Data:** App adapts - Weak subjects show more notes, Strong subjects show revision
+- 🗓️ **Timetable, 💪 Health, 🎯 Focus Timer, 📊 Progress Tracker** & more
+
+## 🤖 How I Used Adaption? - Implementation Breakdown
+
+This project is **100% Powered by Adaption**.
+
+**1. What I Used:**
+- **API Endpoint:** `https://api.prod.adaptionlabs.ai/api/v1/chat/completions`
+- **Custom Model:** `adaption-auto` / `qwen3.5-397b` via Adaption - Auto-routes to best model
+
+**2. Where I Used It:**
+- **Doubt Solver:** Every doubt answer comes from Adaption API
+- **AutoScientist Mode:** When ticked, Adaption is prompted to think like a scientist - Hypothesis -> Evidence -> Conclusion
+- **Adaptive Data:** Adaption responses adapt based on user's Progress + Weak Subjects stored in app
+- **Voice Tutor:** Adaption text answer converted to speech for audio learning
+- **Photo to Notes:** Adaption checks handwritten notes photo
+
+**3. Why I Chose Adaption?**
+Because `adaption-auto` auto-routes to best model, so I get fast + accurate answers for FE students without managing multiple models. One API for all AI features.
+
+> Every AI answer in this app comes from Adaption API. No other AI used.
+
+## 🌍 Global Tech for Local Problem
+
+Global Adaption AI + Indian Mumbai University Syllabus = Solution for Indian FE Students.
+
+**Tech Used:** Python, Streamlit, Adaption API, gTTS (Google Text-to-Speech), OCR
+
+## ▶️ How to Run Locally - Setup
+
+```bash
+git clone https://github.com/DsSaniya/fe helper.git
+cd fe helper 
+pip install -r requirements.txt
