@@ -3,9 +3,9 @@
 **One App for All FE AI-DS Students - Notes, Doubt, Voice Tutor, PYQ, Quiz & More**
 
 🔗 **Live App:** https://feapper-fg3ly2gudv96brbzgqn2mx.streamlit.app/
-🏫 **College:** Rizvi College of Engineering (RCOE) | FE AI-DS | Mumbai University NEP 2020
-👩‍💻 **Made by:** Saniya
-🏆 **Hackathon:** Build With Adaption - GDG On Campus 2026
+🏫 **College:** Rizvi College of Engineering (RCOE) | FE AI-DS | 
+👩‍💻 **Made by:** Saniya wahab 
+🏆 **Project:** Build With Adaption - GDG On Campus post-workshop hack sprint project december 2026
 
 ---
 
@@ -56,11 +56,11 @@ Global Adaption AI + Indian Mumbai University Syllabus = Solution for Indian FE 
 ## ▶️ How to Run Locally - Setup
 
 ```bash
-git clone https://github.com/DsSaniya/fe helper.git
+git clone https://github.com/DsSaniya/Fe_Helper.git
 cd fe helper 
 pip install -r requirements.txt
 ```
 ## 📹 Demo Video
 
-🙏 Thank you Adaption GDG for giving this opportunity.
+🙏 Thank you Adaption and GDG for giving this opportunity.
 
