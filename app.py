@@ -215,7 +215,6 @@ with tab7:
         else:
             st.write(ask_adaption(f"Answer ONLY from these notes: {st.session_state.my_notes_text}. Question: {rag_q}. If not in notes, say 'Not in your notes'."))
 with tab8:
-    with tab8:
     st.subheader("Voice Tutor - Hear Explanation")
     audio = st.audio_input("Tap to record your doubt")
     if audio:
