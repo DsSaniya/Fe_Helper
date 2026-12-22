@@ -348,8 +348,7 @@ with tab16:
         if not ar_topic:
             st.warning("Type topic from photo first.")
         else:
-                    st.write("")
-with tab17:
+   with tab17:
     st.header("📊 My FE Progress Dashboard")
     st.caption("Powered by Adaption • Live Tracking • Sem 2")
 
@@ -444,6 +443,7 @@ with col_a:
 with col_b:
         if st.button("📄 Download Progress Report"):
             st.success("Use PDF Tab to download full notes + this progress!")      st.write(ask_adaption(f"AR Tutor: Student pointed camera at FE notes about {ar_topic}. Explain topic, 1 definition, 1 formula, 1 exam tip. Simple {lang}."))
+                 st.write("")
 
 st.markdown("---")
 st.write("Built by DsSaniya | Powered by Adaption - qwen3.5-397b | MU NEP 2020 Sem 1 + Sem 2 | FE Helper")
