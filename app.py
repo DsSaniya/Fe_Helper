@@ -223,12 +223,13 @@ with tab8:
     voice_q = st.text_input("What did you say? Type here", value="Euler theorem")
     if st.button("Ask Voice Tutor - Explain"):
         st.write(ask_adaption(f"Voice Tutor: Student asks by voice: {voice_q}. Answer in simple spoken style, short sentences. In {lang}."))
-        with tab9:
+with tab9:
     st.subheader("Health Coach")
     exams = st.number_input("How many exams in next 7 days?", 0, 10, 3)
     sleep = st.slider("Hours you slept last night", 3, 10, 6)
     if st.button("Make My Health Plan"):
         st.write(ask_adaption(f"FE student has {exams} exams in 7 days, slept {sleep} hrs. Make 1 day health + study plan. Simple {lang}."))
+
 with tab10:
     st.subheader("Timetable Agent")
     free_hours = st.slider("Free hours per day", 1, 8, 3)
