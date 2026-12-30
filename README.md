@@ -67,6 +67,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 ## 📹 Demo Video
-
+https://drive.google.com/file/d/1F2ro3qFHPuJzptDozLB35rEQYr4YRz_D/view?usp=drivesdk
 🙏 Thank you Adaption and GDG for giving this opportunity.
 
