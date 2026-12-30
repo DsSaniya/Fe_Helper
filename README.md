@@ -52,15 +52,15 @@ Because `adaption-auto` auto-routes to best model, so I get fast + accurate answ
 Global Adaption AI + Indian Mumbai University Syllabus = Solution for Indian FE Students.
 
 **Tech Used:**
-- **Python + Streamlit** - the full app and its screen
+- **Python + Streamlit** - the full app and its screen, I dont know much frontend yet so this was easy.
 - **Adaption API** - all AI agents, model `adaption-auto` / `qwen3.5-397b`, called through the OpenAI Python library
-- **AutoScientist** - deep research-style answers in the Doubt agent
-- **pytesseract + Tesseract OCR** - reads handwritten answers in the Scribe agent
-- **Pillow** - handles uploaded photos
-- **gTTS** - Voice Tutor speaks the answer aloud
-- **ReportLab** - makes downloadable PDF notes
-- **JSON** - saves student progress permanently
-- **Streamlit Community Cloud** - live deployment
+- **AutoScientist** - deep research-style answers in the Doubt agent.
+- **pytesseract + Tesseract OCR** - reads handwritten answers in the Scribe agent.
+- **Pillow** - handles uploaded photos.
+- **gTTS** - Voice Tutor speaks the answer aloud.
+- **ReportLab** - makes download PDF notes option.
+- **JSON** - saves student progress so that it doesn't go away on refresh, earlier I had this problem.
+- **Streamlit Community Cloud** - live deployment.
 
 ## ▶️ How to Run Locally - Setup
 
