@@ -13,9 +13,9 @@
 
 FE students have many subjects, scattered notes, doubts at night when no teacher is available, exam stress, and no one to check handwritten notes.
 
-**FE Helper solves all in ONE app - No Login, Privacy First.**
+**FE Helper solves all in ONE - No Login, Privacy First.**
 
-## ✨ Features - 16 Tools in 1 App
+## ✨ Features
 
 - 📝 **Notes:** Subject-wise clean notes for subjects like EM-2, Physics, Chemistry, ED, BEE, PPS, graphics etc.
 - 🤖 **Doubt Solver:** Ask any doubt in Hinglish / English / Marathi/ Hindi 
@@ -28,8 +28,6 @@ FE students have many subjects, scattered notes, doubts at night when no teacher
 - 🗓️ **Timetable, 💪 Health, 🎯 Focus Timer, 📊 Progress Tracker** & more
 
 ## 🤖 How I Used Adaption? - Implementation Breakdown
-
-This project is **100% Powered by Adaption**.
 
 **1. What I Used:**
 - **API Endpoint:** `https://api.prod.adaptionlabs.ai/api/v1/chat/completions`
@@ -45,11 +43,8 @@ This project is **100% Powered by Adaption**.
 **3. Why I Chose Adaption?**
 Because `adaption-auto` auto-routes to best model, so I get fast + accurate answers for FE students without managing multiple models. One API for all AI features.
 
-> Every AI answer in this app comes from Adaption API. No other AI used.
+> Every AI answer in this app comes from Adaption API. 
 
-## 🌍 Global Tech for Local Problem
-
-Global Adaption AI + Indian Mumbai University Syllabus = Solution for Indian FE Students.
 
 **Tech Used:**
 - **Python + Streamlit** - the full app and its screen, I dont know much frontend yet so this was easy.
