@@ -1,9 +1,9 @@
-# 📚 FE Helper - Sem 2 | Powered by Adaption
+# 📚 FE Helper - Powered by Adaption
 
-**One App for All FE AI-DS Students - Notes, Doubt, Voice Tutor, PYQ, Quiz & More**
+**I made this for students like me. Notes, doubts, PYQ, handwritten checking, all in one app because everything was scattered.**
 
 🔗 **Live App:** https://feapper-fg3ly2gudv96brbzgqn2mx.streamlit.app/
-🏫 **College:** Rizvi College of Engineering (RCOE) | FE AI-DS | 
+🏫 **College:** Rizvi College of Engineering (RCOE)
 👩‍💻 **Made by:** Saniya wahab 
 🏆 **Project:** Build With Adaption - GDG On Campus post-workshop hack sprint project december 2026
 
@@ -13,7 +13,7 @@
 
 FE students have many subjects, scattered notes, doubts at night when no teacher is available, exam stress, and no one to check handwritten notes.
 
-**FE Helper solves all in ONE - No Login, Privacy First.**
+**so i put everything in one app no login needed**
 
 ## ✨ Features
 
