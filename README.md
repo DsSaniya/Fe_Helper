@@ -11,14 +11,14 @@
 
 ## 🚀 Why I Built This?
 
-FE students have 6 subjects, scattered notes, doubts at night when no teacher is available, exam stress, and no one to check handwritten notes.
+FE students have many subjects, scattered notes, doubts at night when no teacher is available, exam stress, and no one to check handwritten notes.
 
 **FE Helper solves all in ONE app - No Login, Privacy First.**
 
 ## ✨ Features - 16 Tools in 1 App
 
-- 📝 **Notes:** Subject-wise clean notes for EM-2, Physics, Chemistry, ED, BEE, PPS
-- 🤖 **Doubt Solver:** Ask any doubt in Hinglish / English
+- 📝 **Notes:** Subject-wise clean notes for subjects like EM-2, Physics, Chemistry, ED, BEE, PPS, graphics etc.
+- 🤖 **Doubt Solver:** Ask any doubt in Hinglish / English / Marathi/ Hindi 
 - 🔬 **AutoScientist Mode:** Adaption answers in Hypothesis -> Evidence -> Conclusion format
 - 🔊 **Voice Tutor:** Adaption answer SPEAKS aloud - Learn by listening
 - 📸 **Photo to Notes:** Upload photo of handwritten notes -> AI reads & checks it
