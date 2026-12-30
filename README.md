@@ -63,6 +63,8 @@ Because `adaption-auto` auto-routes to best model, so I get fast + accurate answ
 git clone https://github.com/DsSaniya/Fe_Helper.git
 cd Fe_Helper 
 pip install -r requirements.txt
+# Then make a .env file like .env.example and put your ADAPTION_API_KEY in it.
+streamlit run app.py
 ```
 ## 📹 Demo Video
 
