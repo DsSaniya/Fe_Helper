@@ -149,14 +149,22 @@ with tab2:
 
 with tab3:
     st.subheader("Sem 2 Tasks")
-    tasks_list = ["Applied Maths 2 - Differential Equations Assignment", "Python - Stack using List program", "Data Structure - Linked List 5 PYQs", "Graphics - Orthographic Projection 2 Drawings", "Physics of Measurement - Sensors Types"]
+    if "custom_tasks" not in st.session_state:
+        st.session_state.custom_tasks = []
+    new_task = st.text_input("Add your own task", placeholder="e.g. Maths assignment page 5", key="new_task_input")
+    if st.button("Add Task", key="btn_add_task") and new_task.strip():
+        st.session_state.custom_tasks.append(new_task.strip())
+        st.rerun()
+    tasks_list = ["Applied Maths 2 - Differential Equations Assignment", "Python - Stack using List program", "Data Structure - Linked List 5 PYQs", "Graphics - Orthographic Projection 2 Drawings", "Physics of Measurement - Sensors Types"] + st.session_state.custom_tasks
+    def update_task(t):
+        if st.session_state[f"task_{t}"]:
+            st.session_state.done_tasks.add(t)
+        else:
+            st.session_state.done_tasks.discard(t)
+        save_data()
     for t in tasks_list:
-        checked = st.checkbox(t, value=(t in st.session_state.done_tasks), key=f"task_{t}")
-        if checked: st.session_state.done_tasks.add(t)
-        else: st.session_state.done_tasks.discard(t)
-    save_data()
-    st.success(f"Tasks Done: {len(st.session_state.done_tasks)}/{len(tasks_list)}")
-
+        st.checkbox(t, value=(t in st.session_state.done_tasks), key=f"task_{t}", on_change=update_task, args=(t,))
+    st.success(f"Tasks Done: {len([t for t in tasks_list if t in st.session_state.done_tasks])}/{len(tasks_list)}")
 with tab4:
     st.subheader("My Progress")
     st.progress(prog_top)
