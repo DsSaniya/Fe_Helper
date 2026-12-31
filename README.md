@@ -24,7 +24,7 @@ FE students have many subjects, scattered notes, doubts at night when no teacher
 - 📸 **Photo to Notes:** Upload photo of handwritten notes -> AI reads & checks it
 - 📄 **PYQ Bank:** Previous Year Questions with answers
 - 🎯 **Quiz:** Practice MCQs with instant score
-- 🧠 **Adaptive Data:** Dashboard shows Weak subjects show more notes, Strong subjects etc.
+- 📊 **Dashboard:** Tracks doubts asked, voice used and PDFs made, with daily streak, weekly goal, task reminders, exam countdown and subject-wise progress. Counts update live when you use Doubt, Voice or Notes.
 - 🗓️ **Timetable, 💪 Health, 🎯 Focus Timer, 📊 Progress Tracker** & more
 
 ## 🤖 How I Used Adaption? - Implementation Breakdown
