@@ -25,7 +25,7 @@ FE students have many subjects, scattered notes, doubts at night when no teacher
 - 📄 **PYQ Bank:** Previous Year Questions with answers
 - 🎯 **Quiz:** Practice MCQs with instant score
 - 📊 **Dashboard:** Tracks doubts asked, voice used and PDFs made, with daily streak, weekly goal, task reminders, exam countdown and subject-wise progress. Counts update live when you use Doubt, Voice or Notes.
-- 🗓️ **Timetable, 💪 Health, 🎯 Focus Timer, 📊 Progress Tracker** & more
+- 🗓️ **Timetable, 💪 Health,📝 reminder, 📊 Progress Tracker** & more
 
 ## 🤖 How I Used Adaption? - Implementation Breakdown
 
